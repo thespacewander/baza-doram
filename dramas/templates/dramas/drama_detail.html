@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ object.title }}
+{% endblock %}
+
+{% block content %}
+
+<h1>{{ object.title }}</h1>
+
+{% if object.poster %}
+<img src="{{ object.poster.url }}"
+     class="img-fluid mb-3"
+     style="max-width:350px;">
+{% endif %}
+
+<p><strong>Жанр:</strong> {{ object.genre }}</p>
+
+<p><strong>Статус:</strong>
+{{ object.get_status_display }}
+</p>
+
+<p><strong>Оценка:</strong>
+{{ object.rating }}/10
+</p>
+
+<p><strong>Последний просмотр:</strong>
+{{ object.last_watched_at }}
+</p>
+
+<a href="{% url 'drama_update' object.pk %}"
+   class="btn btn-warning">
+   Редактировать
+</a>
+
+<a href="{% url 'drama_delete' object.pk %}"
+   class="btn btn-danger">
+   Удалить
+</a>
+
+<a href="{% url 'drama_list' %}"
+   class="btn btn-secondary">
+   Назад
+</a>
+
+{% endblock %}

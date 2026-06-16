@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Список дорам
+{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Моя база дорам</h1>
+
+<a href="{% url 'drama_create' %}"
+   class="btn btn-success mb-4">
+    Добавить дораму
+</a>
+
+<form method="get" class="row mb-4">
+
+    <div class="col-md-4">
+        <input
+            type="text"
+            name="q"
+            value="{{ request.GET.q }}"
+            class="form-control"
+            placeholder="Поиск по названию">
+    </div>
+
+    <div class="col-md-3">
+        <select name="status" class="form-select">
+
+            <option value="">
+                Все статусы
+            </option>
+
+            <option value="watching">
+                Смотрю
+            </option>
+
+            <option value="completed">
+                Просмотрено
+            </option>
+
+            <option value="postponed">
+                Отложено
+            </option>
+
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <select name="sort" class="form-select">
+
+            <option value="">
+                Без сортировки
+            </option>
+
+            <option value="rating">
+                По рейтингу
+            </option>
+
+            <option value="title">
+                По названию
+            </option>
+
+            <option value="date">
+                По дате добавления
+            </option>
+
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button
+            type="submit"
+            class="btn btn-primary w-100">
+            Найти
+        </button>
+    </div>
+
+</form>
+
+<div class="row">
+
+{% for drama in dramas %}
+
+<div class="col-md-4 mb-4">
+
+    <div class="card h-100">
+
+        {% if drama.poster %}
+            <img src="{{ drama.poster.url }}"
+                 class="card-img-top"
+                 style="height:450px; object-fit:cover;">
+        {% endif %}
+
+        <div class="card-body">
+
+            <h5 class="card-title">
+                {{ drama.title }}
+            </h5>
+
+            <p>
+                <strong>Жанр:</strong>
+                {{ drama.genre }}
+            </p>
+
+            <p>
+                <strong>Оценка:</strong>
+                {{ drama.rating }}/10
+            </p>
+
+            <p>
+                <strong>Статус:</strong>
+                {{ drama.get_status_display }}
+            </p>
+
+            <a href="{% url 'drama_detail' drama.pk %}"
+               class="btn btn-primary">
+                Подробнее
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<p>Дорамы не найдены.</p>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
